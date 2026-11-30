@@ -131,7 +131,7 @@ unable to build kubernetes objects from release manifest
 
 **Solution**: Install the CRDs.
 
-For release 0.95.2 of prometheus-operator (used by the chart ``kube-prometheus-stack`` 93.3.0):
+For release 0.95.2 of prometheus-operator (used by the chart ``kube-prometheus-stack`` 94.2.2):
 
 ```bash
 kubectl apply --server-side -f https://raw.githubusercontent.com/prometheus-operator/prometheus-operator/v0.95.2/example/prometheus-operator-crd/monitoring.coreos.com_alertmanagerconfigs.yaml

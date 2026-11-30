@@ -267,7 +267,7 @@ Install Python and [uv](https://docs.astral.sh/uv/) (a Python package and projec
 
 ```bash
 PYTHON_VERSION="3.15.2"
-UV_VERSION="0.13.8"
+UV_VERSION="0.13.10"
 
 mise ls-remote python | tail
 mise ls-remote uv | tail
@@ -334,7 +334,7 @@ bat is a ``cat`` clone with syntax highlighting and Git integration. It is very 
 > Before proceeding, make sure you have installed the [mise](#mise) command.
 
 ```bash
-VERSION="0.26.1"
+VERSION="0.27.0"
 
 mise ls-remote bat | tail
 mise latest bat
@@ -523,7 +523,7 @@ Run the following commands to install ``helmfile``.
 Documentation: https://github.com/helmfile/helmfile
 
 ```bash
-VERSION="1.8.4"
+VERSION="1.8.6"
 
 mise ls-remote helmfile | tail
 mise latest helmfile
@@ -1018,7 +1018,7 @@ Install Terragrunt with mise (installation method documented by Terragrunt).
 Documentation: https://docs.terragrunt.com/getting-started/install/
 
 ```bash
-VERSION="1.2.2"
+VERSION="1.2.3"
 
 mise ls-remote terragrunt | tail
 mise latest terragrunt
@@ -1040,11 +1040,11 @@ Only when developing code that uses terragrunt, you can force the project to use
 
 ```bash
 cd PROJECT_DIRECTORY
-mise use terragrunt@1.2.2
+mise use terragrunt@1.2.3
 
 cat mise.toml
 [tools]
-terragrunt = "1.2.2"
+terragrunt = "1.2.3"
 ```
 
 > Terragrunt 1.0 changed the CLI. For example, ``terragrunt run-all plan`` was replaced by ``terragrunt run --all plan``. More info: https://docs.terragrunt.com/migrate/cli-redesign/

@@ -60,7 +60,7 @@ locals {
     replicaCount: 2
 
     image:
-      tag: "v1.36.1"
+      tag: "v1.36.2"
 
     priorityClassName: "system-cluster-critical"
 
