@@ -181,7 +181,7 @@ Install Python and [uv](https://docs.astral.sh/uv/) (a Python package and projec
 
 ```bash
 PYTHON_VERSION="3.15.2"
-UV_VERSION="0.13.8"
+UV_VERSION="0.13.10"
 
 mise ls-remote python | tail
 mise ls-remote uv | tail
@@ -218,7 +218,7 @@ Source:
 > Before proceeding, make sure you have installed the [mise](#mise) command.
 
 ```bash
-VERSION="14.6.0"
+VERSION="15.0.0"
 
 # The ansible package is installed by the pypi backend of mise, which uses uv
 mise use -g uv@latest
@@ -278,7 +278,7 @@ sudo rm /usr/bin/bat
 > Before proceeding, make sure you have installed the [mise](#mise) command.
 
 ```bash
-VERSION="0.26.1"
+VERSION="0.27.0"
 
 mise ls-remote bat | tail
 mise latest bat
@@ -303,7 +303,7 @@ DBeaver is a free multi-platform database tool. It supports all popular SQL data
 Install DBeaver Community with the ``.deb`` package of the GitHub releases (``x86_64`` or ``aarch64``). The package includes the Java runtime (OpenJDK).
 
 ```bash
-VERSION="26.2.5"
+VERSION="26.2.5.2"
 ARCH="x86_64"   # use aarch64 on ARM
 
 cd /tmp
@@ -365,7 +365,7 @@ sudo rm /etc/apt/sources.list.d/google-cloud-sdk.list
 > Before proceeding, make sure you have installed the [mise](#mise) command.
 
 ```bash
-VERSION="593.0.0"
+VERSION="594.0.1"
 
 mise ls-remote gcloud | tail
 mise latest gcloud
@@ -513,7 +513,7 @@ sudo rm /usr/local/bin/helmfile
 Documentation: https://github.com/helmfile/helmfile
 
 ```bash
-VERSION="1.8.4"
+VERSION="1.8.6"
 
 mise ls-remote helmfile | tail
 mise latest helmfile
@@ -899,7 +899,7 @@ More information at:
 Install kubeterm with the ``.deb`` package (x86_64) of the GitHub releases:
 
 ```bash
-VERSION="2.8.3"
+VERSION="2.8.4"
 
 cd /tmp
 curl -fLO https://github.com/kbterm/kubeterm/releases/download/v${VERSION}/kubeterm-${VERSION}-x86_64.deb
@@ -1138,7 +1138,7 @@ Install Terragrunt with mise (installation method documented by Terragrunt).
 Documentation: https://docs.terragrunt.com/getting-started/install/
 
 ```bash
-VERSION="1.2.2"
+VERSION="1.2.3"
 
 mise ls-remote terragrunt | tail
 mise latest terragrunt
@@ -1160,11 +1160,11 @@ Only when developing code that uses terragrunt, you can force the project to use
 
 ```bash
 cd PROJECT_DIRECTORY
-mise use terragrunt@1.2.2
+mise use terragrunt@1.2.3
 
 cat mise.toml
 [tools]
-terragrunt = "1.2.2"
+terragrunt = "1.2.3"
 ```
 
 > Terragrunt 1.0 changed the CLI. For example, ``terragrunt run-all plan`` was replaced by ``terragrunt run --all plan``. More info: https://docs.terragrunt.com/migrate/cli-redesign/

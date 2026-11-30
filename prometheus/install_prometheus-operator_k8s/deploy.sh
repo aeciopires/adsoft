@@ -113,7 +113,7 @@ DRY_RUN_HELM_UNINSTALL_OPTION=''
 HELM_REPO_NAME='prometheus-community'
 HELM_REPO_URL='https://prometheus-community.github.io/helm-charts'
 HELM_CHART_NAME='kube-prometheus-stack'
-CHART_VERSION='93.3.0'
+CHART_VERSION='94.2.2'
 APP_NAME='monitor'
 NAMESPACE='monitoring'
 # Use true to add helm repo always, use false to don't install helm repo
