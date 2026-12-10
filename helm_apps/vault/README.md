@@ -25,7 +25,7 @@ References:
 - https://github.com/hashicorp/vault-helm
 - https://blog.aeciopires.com/instalando-o-hashicorp-vault-no-kubernetes-gke-usando-o-helm-e-configurando-um-bucket-gcs-para-armazenamento/ (in Portuguese)
 
-The chart version 0.34.1 installs Vault 2.0.4 and vault-k8s 1.7.6. The file ``values.yaml`` contains the default values of the chart 0.34.1 with the following changes: ``injector.enabled: true``, ``injector.webhook.failurePolicy: Fail`` and ``injector.webhook.namespaceSelector`` limited to the ``my-namespace`` namespace.
+The chart version 0.35.0 installs Vault 2.2.2 and vault-k8s 1.8.0. The file ``values.yaml`` contains the default values of the chart 0.35.0 with the following changes: ``injector.enabled: true``, ``injector.webhook.failurePolicy: Fail`` and ``injector.webhook.namespaceSelector`` limited to the ``my-namespace`` namespace.
 
 Run the following commands:
 
@@ -42,7 +42,7 @@ helm repo update
 helm search repo vault --versions
 
 # Install vault in kind cluster
-VAULT_CHART_VERSION=0.34.1
+VAULT_CHART_VERSION=0.35.0
 helm upgrade --install vault \
   hashicorp/vault --version "$VAULT_CHART_VERSION" -f values.yaml \
   --namespace vault --create-namespace --debug --timeout=900s --wait

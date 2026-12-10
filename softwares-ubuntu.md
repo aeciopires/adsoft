@@ -180,8 +180,8 @@ Install Python and [uv](https://docs.astral.sh/uv/) (a Python package and projec
 > Before proceeding, make sure you have installed the [mise](#mise) command.
 
 ```bash
-PYTHON_VERSION="3.15.2"
-UV_VERSION="0.13.10"
+PYTHON_VERSION="3.15.3"
+UV_VERSION="0.13.13"
 
 mise ls-remote python | tail
 mise ls-remote uv | tail
@@ -1102,11 +1102,11 @@ Only when developing code that uses terraform, you can force the project to use 
 
 ```bash
 cd PROJECT_DIRECTORY
-mise use terraform@1.17.2
+mise use terraform@1.17.3
 
 cat mise.toml
 [tools]
-terraform = "1.17.2"
+terraform = "1.17.3"
 ```
 
 > The ``aws_services/live`` and ``gcp_services/live`` directories of this repository have a ``mise.toml`` file with the versions of terraform and terragrunt. Run ``mise trust`` and ``mise install`` inside these directories.
@@ -1160,11 +1160,11 @@ Only when developing code that uses terragrunt, you can force the project to use
 
 ```bash
 cd PROJECT_DIRECTORY
-mise use terragrunt@1.2.3
+mise use terragrunt@1.2.4
 
 cat mise.toml
 [tools]
-terragrunt = "1.2.3"
+terragrunt = "1.2.4"
 ```
 
 > Terragrunt 1.0 changed the CLI. For example, ``terragrunt run-all plan`` was replaced by ``terragrunt run --all plan``. More info: https://docs.terragrunt.com/migrate/cli-redesign/

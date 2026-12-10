@@ -25,11 +25,11 @@ Examples of infrastructure as code (IaC) and tooling maintained by ADSoft (Aéci
 - Use `docker compose` (Compose v2 plugin). The Compose files do not have the obsolete `version` key.
 - `softwares-macos.md` uses iTerm2, Zsh (`~/.zshrc`) with oh-my-zsh and the Spaceship theme, and Colima (not Docker Desktop) with the Homebrew `docker`, `docker-compose` and `docker-buildx` packages. `softwares-ubuntu.md` uses Bash (`~/.bashrc`) and supports Ubuntu 26.04, 24.04 and 22.04 LTS. Both guides install Claude Code (`claude`), and Go, Python and uv with mise.
 - Do not commit `node_modules` (it is in `.gitignore`); commit the `package-lock.json` files, used by `npm ci` in the Dockerfiles.
-- `app_crud_api/crud/package.json` has `overrides` forcing `minimatch@^11.0.8` under `nodemon` (GHSA-g3hv-75wg-m249: all minimatch 10.x are vulnerable and nodemon 3.1.14 requires `^10.2.1`). Remove the override when a nodemon release accepts minimatch 11. `npm install` keeps the versions already in the lock file: use `npm update <package>` to fix a transitive dependency.
+- `app_crud_api/crud/package.json` has `overrides` forcing `minimatch@^11.0.10` under `nodemon` (GHSA-g3hv-75wg-m249 and GHSA-3924-r96c-gp9w: all minimatch 10.x and 11.0.6-11.0.9 are vulnerable and nodemon 3.1.14 requires `^10.2.1`). Remove the override when a nodemon release accepts minimatch 11. `npm install` keeps the versions already in the lock file: use `npm update <package>` to fix a transitive dependency.
 
 ## Pinned versions (where to change them)
 
-- Terraform/Terragrunt: `aws_services/live/mise.toml` and `gcp_services/live/mise.toml` (Terraform 1.17.2, Terragrunt 1.2.3). Run `mise trust && mise install` in these directories.
+- Terraform/Terragrunt: `aws_services/live/mise.toml` and `gcp_services/live/mise.toml` (Terraform 1.17.3, Terragrunt 1.2.4). Run `mise trust && mise install` in these directories.
 - Terraform modules: the `source = "tfr:///...?version=X"` line of each template `.hcl` file (for example `vpc/vpc.hcl`, `eks/eks-1-36.hcl`).
 - kube-prometheus-stack chart: `CHART_VERSION` in `prometheus/install_prometheus-operator_k8s/deploy.sh`.
 - Argo CD chart: `helm_apps/argocd/README.md`. Zabbix chart: `targetRevision` in `helm_apps/argocd/zabbix/application.yaml`. Vault chart: `helm_apps/vault/README.md` (`values.yaml` is the chart default values plus the injector customizations).
@@ -57,7 +57,7 @@ shellcheck -x prometheus/install_prometheus-operator_k8s/deploy.sh prometheus/in
 Helm values (render without a cluster):
 
 ```bash
-helm template monitor prometheus-community/kube-prometheus-stack --version 94.2.2 \
+helm template monitor prometheus-community/kube-prometheus-stack --version 94.7.1 \
   -f prometheus/install_prometheus-operator_k8s/helm_vars/values.yaml \
   -f prometheus/install_prometheus-operator_k8s/helm_vars/aws/values.yaml \
   -f prometheus/install_prometheus-operator_k8s/helm_vars/aws/testing/mycluster3.yaml
