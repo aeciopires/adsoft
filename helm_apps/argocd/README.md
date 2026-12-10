@@ -36,7 +36,7 @@ helm search repo argo/argo-cd --versions
 Install ArgoCD using the following command:
 
 ```bash
-ARGOCD_CHART_VERSION=10.20.0
+ARGOCD_CHART_VERSION=10.20.9
 
 helm upgrade --install argocd \
   argo/argo-cd --version "$ARGOCD_CHART_VERSION" \
